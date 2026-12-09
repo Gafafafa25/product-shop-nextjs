@@ -45,7 +45,6 @@ export default function CartPage() {
             return
         }
 
-
         // const response = await fetch("https://api.formtomail.ru/send", {
         //     method: "POST",
         //     headers: {
