@@ -20,7 +20,6 @@ export default function LoginForm() {
             body: JSON.stringify({login: login, password: password})
         })
         const data = await response.json()
-        // console.log(data, " data")
         if (!data.ok) {
             setErrorMessage("Login error")
             return

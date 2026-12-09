@@ -92,7 +92,7 @@ skin layer...')
 
 ## admins(staff) table
 
-- Create table 
+- Create table
 
 ```sql
 CREATE TABLE public.staff_users (
@@ -105,7 +105,9 @@ CREATE TABLE public.staff_users (
     created_at timestamptz NOT NULL DEFAULT NOW()
 );
 ```
-- Create table - staff sessions 
+
+- Create table - staff sessions
+
 ```sql
 CREATE TABLE public.staff_sessions (
 	token_hash text PRIMARY KEY,
@@ -114,7 +116,9 @@ CREATE TABLE public.staff_sessions (
     created_at timestamptz NOT NULL DEFAULT NOW()
 );
 ```
+
 - password with pgcrypto
+
 ```sql
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 ```
@@ -146,7 +150,9 @@ values (
     'manager'
 )
 ```
+
 N
+
 ```sql
 INSERT INTO staff_users (login, password, role, is_active)
 values (
@@ -185,11 +191,15 @@ CHECK (role IN ('admin', 'manager', 'intern'))
 ```
 
 ## To save local files(route.ts):
+
 - process.swd() - return current dir
+
 ```ts
-const uploadsDir = join(process.cwd(),"public", 'uploads')
+const uploadsDir = join(process.cwd(), "public", 'uploads')
 ```
+
 -if (!has current dir) - create
+
 ```ts
 await mkdir(uploadsDir, {recursive: true})
 ```
@@ -201,5 +211,11 @@ TYPE text[]
 USING ARRAY[image::text]
 ```
 
-
-
+```sql
+CREATE TABLE public.orders (
+    id BIGSERIAL PRIMARY KEY,
+   	email text NOT NULL,
+    total NUMERIC(12, 2) NOT NULL DEFAULT 0,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+)
+```

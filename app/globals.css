@@ -3,6 +3,7 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --nav-color: #171717;
 }
 
 @theme inline {
@@ -16,6 +17,7 @@
   :root {
     --background: #2b2b2b;   /* графит */
     --foreground: #ededed;
+    --nav-color: #171717;
   }
 }
 
