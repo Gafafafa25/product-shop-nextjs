@@ -4,6 +4,7 @@ import {CartItem, useCart} from "@/app/components/CartProvider";
 import Link from "next/link";
 import Image from "next/image";
 import {FormEvent, useState} from "react";
+import {useRouter} from "next/navigation";
 
 const emptyForm = {
     email: "",
@@ -28,6 +29,22 @@ export default function CartPage() {
         setIsConfirmOpen(false)
     }
 
+    const buildTable = (items: CartItem[]) => {
+        const rows = [["Product", "Quantity", "Price"]]
+
+        for (const {product, quantity} of items) {
+            const price = Number(product.price)
+            const sum = quantity * price
+            rows.push([
+                product.name,
+                String(quantity),
+                sum +  " ₽"
+            ])
+        }
+        rows.push(["<b>Total</b>", "", `<b>${totalPrice}</b>`])
+        return rows
+    }
+
     const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault()
 
@@ -36,7 +53,7 @@ export default function CartPage() {
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify({email: form.email, total: totalPrice})
+            body: JSON.stringify({email: form.email, total: totalPrice, items: items})
         })
         const data = await response.json()
 
@@ -45,30 +62,27 @@ export default function CartPage() {
             return
         }
 
-        // const response = await fetch("https://api.formtomail.ru/send", {
-        //     method: "POST",
-        //     headers: {
-        //         "Authorization": "Bearer YOUR_API_KEY", //find!!!
-        //         "Content-Type": "application/json"
-        //     },
-        //     body: JSON.stringify({
-        //         title: "New order",
-        //         body: {
-        //             "Cart": [
-        //                 ["Product", "Quantity", "Price"],
-        //                 ["product1", "2", "3 000 ₽"],
-        //                 ["product2", "1", "5 000 ₽"],
-        //                 ["<b>Total</b>", "", "<b>8 000 ₽</b>"]
-        //             ]
-        //         }
-        //     })
-        // })
-        //
-        // const data2 = await response.json()
+        const tableToMail = buildTable(items)
 
-        alert("added order")
+        const response2 = await fetch("https://api.formtomail.ru/send", {
+            method: "POST",
+            headers: {
+                "Authorization": "Bearer rrMgMrJx9eS53QE6",
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                title: "New order",
+                body: {
+                    "Cart": tableToMail
+                }
+            })
+        })
 
-        setForm(prev => ({...prev, items: items, totalPrice: totalPrice}))
+        const data2 = await response2.json()
+
+        setForm(emptyForm)
+        setTotalPrice(0)
+        clearCart()
     }
 
 

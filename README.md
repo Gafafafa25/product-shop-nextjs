@@ -219,3 +219,8 @@ CREATE TABLE public.orders (
     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 )
 ```
+
+```sql
+ALTER TABLE orders
+ADD COLUMN items text[]
+```
