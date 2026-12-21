@@ -1,0 +1,21 @@
+{
+  "nav": {
+    "Main": "Main",
+    "About": "About",
+    "Contacts": "Contacts",
+    "Products": "Products",
+    "To cart": "To cart"
+  },
+  "header": {
+    "access": "Access",
+    "login": "Login/Register"
+  },
+  "about": {
+    "Title": "About",
+    "Text": "Ah! is a Ural skincare brand founded in 2020. The creator of the brand, Elena Vayn, is a millionaire blogger and also a successful businesswoman. Ah! – this is not just cosmetics, it is a philosophy of taking care of yourself and your body. Our goal is to help you become more confident, emphasize your individuality and enjoy a feeling of freshness and beauty."
+  },
+  "contacts": {
+    "Title": "Contacts",
+    "Text": "Daily from 10 a.m. to 7 p.m. Drop by our retail store: it’s always warm and cozy here, and we’re ready to greet you with a smile!"
+  }
+}

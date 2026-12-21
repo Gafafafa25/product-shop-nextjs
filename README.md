@@ -224,3 +224,7 @@ CREATE TABLE public.orders (
 ALTER TABLE orders
 ADD COLUMN items text[]
 ```
+
+```bash
+npm install next-intl
+```
