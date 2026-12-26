@@ -73,7 +73,11 @@ export default function CartPage() {
             body: JSON.stringify({
                 title: "New order",
                 body: {
-                    "Cart": tableToMail
+                    "Cart": tableToMail,
+                    "Message": `<p><strong>This message was generated automatically. For inquiries, please contact us by phone:
+                        <em>+7 (999) 000-00-00.</em>
+                        Best regards,
+                        AH Brand</strong></p>`
                 }
             })
         })
