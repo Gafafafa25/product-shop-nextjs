@@ -12,7 +12,7 @@ export default async function Header() {
     const t = await getTranslations()
 
     return (
-        <header className="flex items-center justify-between px-6 py-4 bg-white border-b shadow-sm">
+        <header className="flex items-center justify-between px-6 py-4 bg-white border-b shadow-sm text-(--nav-color)">
             <div className="flex items-center gap-2">
                 <Image src="logo.svg" alt="logo" width={200} height={200}/>
             </div>
