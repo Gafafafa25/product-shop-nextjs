@@ -21,7 +21,7 @@ export function ProductCard({product}: {product: Product }) {
                     height={200}
                     className="w-full h-full object-cover"/>
             </div>
-            <span className="text-xl font-bold text-gray-800">{product.price}</span>
+            <span className="text-xl font-bold text-gray-800 dark:text-gray-300">{product.price}</span>
             <p className="text-gray-600 mb-4">{product.description}</p>
             {/*later todo: delete button for product?*/}
             <AddToCartButton product={product} />
